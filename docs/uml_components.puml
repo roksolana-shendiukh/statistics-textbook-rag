@@ -1,0 +1,79 @@
+@startuml uml_components
+title RAG solution components (variant 4)
+skinparam componentStyle rectangle
+left to right direction
+
+package "Configuration" {
+  [config.py] as config
+  note bottom of config
+    EMB_MODEL = all-MiniLM-L6-v2
+    CHUNKS = A: 128/0, B: 128/32
+    BEST_CONFIG = "A"
+    SEARCH_METHOD = "hybrid" (dense + BM25, RRF)
+    TOP_K = 6, THRESHOLD = 0.55
+    LLM_MODEL = databricks-meta-llama-3-3-70b-instruct
+  end note
+}
+
+package "Indexing stage" {
+  [ingest.py] as ingest
+  [chunking.py] as chunking
+  [index.py] as index
+}
+
+package "Answering stage" {
+  [rag.py\nHybridRetriever, ask()] as rag
+}
+
+package "Evaluation" {
+  [eval_retrieval.py] as evalr
+  [eval_answers.py] as evala
+  [experiment.py\nE5: overlap 0 / 25 %] as exp
+}
+
+database "data/" {
+  file "document.pdf" as pdf
+  file "pages.json" as pages
+  file "chunks_A.json\nchunks_B.json" as chunks
+}
+database "index/" {
+  file "A.json\nB.json" as idx
+}
+database "eval/" {
+  file "questions.csv" as qcsv
+  file "answers.csv\nanswers_labeled.csv" as acsv
+}
+
+cloud "Hugging Face" {
+  node "all-MiniLM-L6-v2\n(384-dim embeddings)" as emb
+}
+cloud "Databricks Foundation Model API" {
+  node "Llama 3.3 70B Instruct\n(ChatDatabricks, temperature 0)" as llm
+}
+
+pdf --> ingest
+ingest --> pages
+pages --> chunking
+chunking --> chunks
+chunks --> index
+index --> idx
+index ..> emb : embed chunks
+
+idx --> rag
+chunks --> rag : BM25 corpus
+qcsv --> rag
+rag ..> emb : embed query
+rag ..> llm : rag_chain.invoke()
+rag --> acsv
+
+idx --> evalr
+qcsv --> evalr
+acsv --> evala
+pages --> exp
+exp ..> llm
+
+config ..> ingest
+config ..> chunking
+config ..> index
+config ..> rag
+@enduml

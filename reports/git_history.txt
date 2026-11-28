@@ -1,0 +1,13 @@
+4591fb2 2026-11-15 16:32 +     0 min chore(step-1): add project structure and variant parameters
+00e34ea 2026-11-15 16:52 +    20 min docs: translate README and config comments to English
+eacdbfc 2026-11-15 16:57 +    25 min feat(step-2): extract text from PDF and analyze token statistics
+4e7561e 2026-11-15 17:08 +    36 min feat(step-3): add chunking for configurations A and B
+8e7f421 2026-11-15 17:17 +    45 min feat(step-4): build vector index with embeddings
+c7be190 2026-11-15 17:24 +    52 min docs(step-5): add evaluation questions and prediction
+b894252 2026-11-15 17:32 +    60 min feat(step-6): evaluate retrieval metrics and select k and threshold
+fb86828 2026-11-15 17:43 +    70 min feat(step-7): implement RAG chain and generate answers
+85370f1 2026-11-15 17:54 +    82 min feat(step-8): add manual answer labels and answer metrics
+8d9a408 2026-11-15 18:03 +    91 min feat(step-8): add answer metrics and overlap experiment E5
+dd8455a 2026-11-15 18:16 +   104 min docs(step-9): add error analysis and conclusions
+35de031 2026-11-28 08:45 + 18252 min docs(step-10): add UML diagrams and commit timeline script
+Total duration: 304.2 h, commits: 12

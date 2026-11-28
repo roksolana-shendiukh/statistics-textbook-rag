@@ -1,0 +1,143 @@
+commit 4591fb2b0d6381896f0bf10784e397f1c2f59715
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   15.11.2026 14:32
+
+    chore(step-1): add project structure and variant parameters
+
+ .gitignore               |  6 ++++++
+ README.md                | 42 ++++++++++++++++++++++++++++++++++++++++++
+ data/.gitkeep            |  0
+ docs/.gitkeep            |  0
+ eval/.gitkeep            |  0
+ reports/figures/.gitkeep |  0
+ requirements.txt         | 10 ++++++++++
+ src/config.py            | 11 +++++++++++
+ 8 files changed, 69 insertions(+)
+
+commit 00e34ea5d5bcf7ba55a3a12beb0a79c289d7a62d
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   15.11.2026 14:52
+
+    docs: translate README and config comments to English
+
+ .gitignore    |  1 +
+ README.md     | 49 ++++++++++++++++++++++++++-----------------------
+ src/config.py | 10 +++++-----
+ src/ingest.py | 58 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 90 insertions(+), 28 deletions(-)
+
+commit eacdbfce29813d3b3c511bf34bf6b4cade637dad
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   15.11.2026 14:57
+
+    feat(step-2): extract text from PDF and analyze token statistics
+
+ data/document.pdf                      | Bin 0 -> 5531393 bytes
+ data/pages.json                        |   1 +
+ reports/figures/01_tokens_per_page.png | Bin 0 -> 30584 bytes
+ src/ingest.py                          |  47 +++++++++------------------------
+ 4 files changed, 14 insertions(+), 34 deletions(-)
+
+commit 4e7561e9c3e7d913123b8b6ea4ba3304dbbc1819
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   15.11.2026 15:08
+
+    feat(step-3): add chunking for configurations A and B
+
+ data/chunks_A.json                   |   1 +
+ data/chunks_B.json                   |   1 +
+ reports/figures/02_chunk_lengths.png | Bin 0 -> 40680 bytes
+ src/chunking.py                      |  42 +++++++++++++++++++++++++++++++++++
+ 4 files changed, 44 insertions(+)
+
+commit 8e7f421e469d0ead0fde6c9d22009a60a2dd9658
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   15.11.2026 15:17
+
+    feat(step-4): build vector index with embeddings
+
+ src/index.py | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+
+commit c7be190a3b8abe5d22ff6cc495f6049353bece09
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   15.11.2026 15:24
+
+    docs(step-5): add evaluation questions and prediction
+
+ README.md          | 11 ++++++++++-
+ eval/questions.csv | 16 ++++++++++++++++
+ 2 files changed, 26 insertions(+), 1 deletion(-)
+
+commit b8942520c04aa5047034b9a32209d3dff5b554f0
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   15.11.2026 15:32
+
+    feat(step-6): evaluate retrieval metrics and select k and threshold
+
+ eval/questions.csv                 |  32 +++++------
+ eval/retrieval_metrics.csv         |   7 +++
+ eval/retrieval_per_question.csv    |  16 ++++++
+ reports/figures/03_hit_at_k.png    | Bin 0 -> 81111 bytes
+ reports/figures/04_top1_scores.png | Bin 0 -> 42381 bytes
+ src/config.py                      |  10 +++-
+ src/eval_retrieval.py              | 115 +++++++++++++++++++++++++++++++++++++
+ 7 files changed, 161 insertions(+), 19 deletions(-)
+
+commit fb86828556cb814448e5064203cef7357fadd92e
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   15.11.2026 15:43
+
+    feat(step-7): implement RAG chain and generate answers
+
+ eval/answers.csv           | 275 +++++++++++++++++++++++++++++++++++++++++++++
+ eval/retrieval_metrics.csv |  14 +--
+ src/rag.py                 |  83 ++++++++++++++
+ 3 files changed, 365 insertions(+), 7 deletions(-)
+
+commit 85370f1caabb667687f3dcb971d08729e34c7bcd
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   15.11.2026 15:54
+
+    feat(step-8): add manual answer labels and answer metrics
+
+ eval/answer_metrics.csv              |   3 +
+ eval/answers_labeled.csv             | 275 +++++++++++++++++++++++++++++++++++
+ reports/figures/05_answer_labels.png | Bin 0 -> 31222 bytes
+ reports/figures/06_latency.png       | Bin 0 -> 19081 bytes
+ src/eval_answers.py                  |  51 +++++++
+ 5 files changed, 329 insertions(+)
+
+commit 8d9a408311b09af0b6b76a032352ebdab402181b
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   15.11.2026 16:03
+
+    feat(step-8): add answer metrics and overlap experiment E5
+
+ eval/experiment_e5_answer_metrics.csv   |   3 +
+ eval/experiment_e5_answers.csv          |  16 +++++
+ eval/experiment_e5_answers_labeled.csv  |  16 +++++
+ eval/experiment_e5_retrieval.csv        |   9 +++
+ reports/figures/e5_overlap_hit_at_k.png | Bin 0 -> 99296 bytes
+ src/experiment.py                       | 118 ++++++++++++++++++++++++++++++++
+ 6 files changed, 162 insertions(+)
+
+commit dd8455ad0d4b8cb4f6ad56ae6618dd8559c49e19
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   15.11.2026 16:16
+
+    docs(step-9): add error analysis and conclusions
+
+ README.md | 45 ++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 44 insertions(+), 1 deletion(-)
+
+commit 35de031c9c10f6a33dc7ed3800ed7fbb1e4e5798
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   28.11.2026 06:45
+
+    docs(step-10): add UML diagrams and commit timeline script
+
+ docs/uml_sequence.puml           |  38 ++++++++++++++++++++++++++++++++++++++
+ reports/figures/uml_sequence.png | Bin 0 -> 55529 bytes
+ src/git_timeline.py              |  30 ++++++++++++++++++++++++++++++
+ 3 files changed, 68 insertions(+)
