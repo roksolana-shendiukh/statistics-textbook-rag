@@ -10,4 +10,5 @@ fb86828 2026-11-15 17:43 +    70 min feat(step-7): implement RAG chain and gener
 8d9a408 2026-11-15 18:03 +    91 min feat(step-8): add answer metrics and overlap experiment E5
 dd8455a 2026-11-15 18:16 +   104 min docs(step-9): add error analysis and conclusions
 35de031 2026-11-28 08:45 + 18252 min docs(step-10): add UML diagrams and commit timeline script
-Total duration: 304.2 h, commits: 12
+980eab2 2026-11-28 09:08 + 18275 min docs(step-10): add component diagram
+Total duration: 304.6 h, commits: 13

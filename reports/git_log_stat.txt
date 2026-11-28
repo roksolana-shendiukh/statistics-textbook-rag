@@ -141,3 +141,16 @@ Date:   28.11.2026 06:45
  reports/figures/uml_sequence.png | Bin 0 -> 55529 bytes
  src/git_timeline.py              |  30 ++++++++++++++++++++++++++++++
  3 files changed, 68 insertions(+)
+
+commit 980eab236c4b4589e5e03c89a59dc7d1a60679f8
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   28.11.2026 07:08
+
+    docs(step-10): add component diagram
+
+ docs/uml_components.png             | Bin 0 -> 64240 bytes
+ docs/uml_components.puml            |  79 ++++++++++++++++++++
+ reports/figures/07_git_timeline.png | Bin 0 -> 55192 bytes
+ reports/git_history.txt             |  13 ++++
+ reports/git_log_stat.txt            | 143 ++++++++++++++++++++++++++++++++++++
+ 5 files changed, 235 insertions(+)
