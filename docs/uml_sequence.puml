@@ -1,0 +1,38 @@
+@startuml uml_sequence
+title Sequence of one ask() call (A-hybrid, TOP_K = 6, THRESHOLD = 0.55)
+autonumber
+
+actor User
+participant "rag.py\nask()" as ask
+participant "HybridRetriever\n(config A, 128/0)" as ret
+participant "InMemoryVectorStore\nindex/A.json" as store
+participant "HuggingFaceEmbeddings\nall-MiniLM-L6-v2" as emb
+participant "BM25Okapi\nbm25_ranking()" as bm25
+participant "rrf()" as rrf
+participant "rag_chain\nrag_prompt | llm | StrOutputParser" as chain
+participant "ChatDatabricks\nLlama 3.3 70B, temperature=0" as llm
+
+User -> ask : ask(question, retriever, k=6, threshold=0.55)
+ask -> ret : search(question, k=6)
+ret -> store : similarity_search_with_score(question, k=K_MAX=10)
+store -> emb : embed_query(question)
+emb --> store : 384-dim normalized vector
+store --> ret : 10 (Document, cosine score)
+note right of ret : top1 = hits[0][1]
+ret -> bm25 : bm25_ranking(self.bm25, self.ids, question)
+bm25 --> ret : top-10 chunk ids
+ret -> rrf : rrf(dense, lex)[:6]
+rrf --> ret : 6 chunk ids (k = 60)
+ret --> ask : chunks (6), top1
+
+alt top1 < 0.55
+  ask --> User : REFUSAL "NOT IN THE DOCUMENT", [], t_retr, 0.0
+else top1 >= 0.55
+  ask -> ask : format_docs(chunks)  "[p. N] text"
+  ask -> chain : invoke({"context": ..., "question": ...})
+  chain -> llm : system prompt + context (6 chunks) + question
+  llm --> chain : answer with [p. N] citations
+  chain --> ask : text
+  ask --> User : text, pages, t_retr, t_gen
+end
+@enduml
