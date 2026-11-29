@@ -29,7 +29,7 @@ and a full quantitative evaluation of both retrieval and answers.
 
 ## How it works
 
-![RAG pipeline](reports/figures/rag_flow.png)
+![RAG pipeline](docs/rag_flow.png)
 
 **Indexing (once)**
 
