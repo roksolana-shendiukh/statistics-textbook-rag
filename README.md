@@ -49,7 +49,7 @@ and a full quantitative evaluation of both retrieval and answers.
 <details>
 <summary>Component and sequence diagrams (PlantUML)</summary>
 
-![Component diagram](reports/figures/uml_components.png)
+![Component diagram](docs/uml_components.png)
 
 ![Sequence diagram](reports/figures/uml_sequence.png)
 
